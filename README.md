@@ -1,4 +1,4 @@
-# Hohohoot 🎯
+# NetRush 🎯
 
 A real-time multiplayer quiz platform built with Node.js, Socket.io, and PostgreSQL (Supabase). Create, save, and play interactive quizzes with live scoring and instant WebSocket updates. Features optional authentication for quiz management and public sharing.
 
@@ -61,8 +61,8 @@ A real-time multiplayer quiz platform built with Node.js, Socket.io, and Postgre
 
 ```bash
 # Clone the repository
-git clone https://github.com/Tortoragola/Hohohoot.git
-cd Hohohoot
+git clone https://github.com/Tortoragola/Hohohoot.git NetRush
+cd NetRush
 
 # Install dependencies
 npm install
@@ -217,7 +217,7 @@ GAME ENDS: Final Leaderboard
 ## Project Structure
 
 ```
-Hohohoot/
+NetRush/
 ├── server.js                    # Express + Socket.io server
 ├── package.json                 # Dependencies and scripts
 ├── .env                         # Environment variables (not in git)
@@ -327,13 +327,13 @@ Response: {
 npm install -g pm2
 
 # Start application
-pm2 start server.js --name hohohoot
+pm2 start server.js --name netrush
 
 # View logs
-pm2 logs hohohoot
+pm2 logs netrush
 
 # Restart with updated environment
-pm2 restart hohohoot --update-env
+pm2 restart netrush --update-env
 
 # Save PM2 process list
 pm2 save
@@ -361,9 +361,9 @@ PORT=3000
 ### "Cannot find module 'dotenv'" Error
 ```bash
 # Install dependencies on server
-cd /path/to/Hohohoot
+cd /path/to/NetRush
 npm install
-pm2 restart hohohoot
+pm2 restart netrush
 ```
 
 ### "Invalid API key" Error
@@ -373,10 +373,10 @@ pm2 restart hohohoot
 ### PM2 Process Errored
 ```bash
 # Check error logs
-pm2 logs hohohoot --err --lines 50
+pm2 logs netrush --err --lines 50
 
 # Verify environment loaded
-pm2 restart hohohoot --update-env
+pm2 restart netrush --update-env
 ```
 
 ### Authentication Not Working
