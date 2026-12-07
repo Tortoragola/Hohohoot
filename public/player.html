@@ -4,568 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hohohoot</title>
+    <title>NetRush</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: #0a0a0a;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            color: #fff;
-        }
-
-        .container {
-            max-width: 480px;
-            width: 100%;
-        }
-
-        /* Header */
-        .header {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .home-link {
-            display: inline-block;
-            color: #6b7280;
-            text-decoration: none;
-            font-size: 0.875rem;
-            margin-bottom: 1rem;
-            transition: color 0.2s;
-        }
-
-        .home-link:hover {
-            color: #a855f7;
-        }
-
-        .header h1 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #fff;
-        }
-
-        .header h1 span {
-            background: linear-gradient(135deg, #6366f1, #a855f7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* Cards */
-        .card {
-            background: #18181b;
-            border: 1px solid #27272a;
-            border-radius: 16px;
-            padding: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        .card-title {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            color: #fff;
-            text-align: center;
-        }
-
-        /* Buttons */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            padding: 0.875rem 1.5rem;
-            font-size: 0.95rem;
-            font-weight: 600;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-family: inherit;
-            width: 100%;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #6366f1, #8b5cf6);
-            color: #fff;
-        }
-
-        .btn-primary:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
-        }
-
-        .btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none !important;
-        }
-
-        /* Form Elements */
-        .form-group {
-            margin-bottom: 1.25rem;
-        }
-
-        .form-label {
-            display: block;
-            font-size: 0.875rem;
-            font-weight: 500;
-            color: #a1a1aa;
-            margin-bottom: 0.5rem;
-        }
-
-        .form-input {
-            width: 100%;
-            padding: 0.875rem 1rem;
-            font-size: 1.25rem;
-            font-family: inherit;
-            background: #27272a;
-            border: 1px solid #3f3f46;
-            border-radius: 10px;
-            color: #fff;
-            transition: all 0.2s;
-            text-align: center;
-            letter-spacing: 0.1em;
-        }
-
-        .form-input:focus {
-            outline: none;
-            border-color: #6366f1;
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
-        }
-
-        .form-input::placeholder {
-            color: #52525b;
-            letter-spacing: normal;
-        }
-
-        /* Player Info */
-        .player-info {
-            text-align: center;
-            padding: 1.5rem;
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(168, 85, 247, 0.1));
-            border-radius: 16px;
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            margin-bottom: 1.5rem;
-        }
-
-        .player-nickname {
-            font-size: 1.75rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #6366f1, #a855f7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .player-pin {
-            font-size: 0.875rem;
-            color: #6b7280;
-            margin-top: 0.5rem;
-        }
-
-        /* Status Message */
-        .status-message {
-            text-align: center;
-            padding: 2rem;
-            color: #a1a1aa;
-            font-size: 1.1rem;
-        }
-
-        .status-message .emoji {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            display: block;
-        }
-
-        .status-message .answer-count {
-            margin-top: 1rem;
-            font-size: 1rem;
-            font-weight: 600;
-            color: #a855f7;
-            padding: 0.5rem 1rem;
-            background: rgba(168, 85, 247, 0.1);
-            border-radius: 20px;
-            display: inline-block;
-        }
-
-        /* Answer Buttons */
-        .answers-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .answer-btn {
-            aspect-ratio: 1;
-            border: none;
-            border-radius: 16px;
-            font-size: 2rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .answer-btn::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: rgba(255, 255, 255, 0);
-            transition: background 0.2s;
-        }
-
-        .answer-btn:hover:not(:disabled)::before {
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .answer-btn:active:not(:disabled) {
-            transform: scale(0.95);
-        }
-
-        .answer-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .answer-btn.red {
-            background: linear-gradient(135deg, #ef4444, #dc2626);
-        }
-
-        .answer-btn.blue {
-            background: linear-gradient(135deg, #3b82f6, #2563eb);
-        }
-
-        .answer-btn.yellow {
-            background: linear-gradient(135deg, #eab308, #ca8a04);
-        }
-
-        .answer-btn.green {
-            background: linear-gradient(135deg, #22c55e, #16a34a);
-        }
-
-        /* Answer button symbols */
-        .answer-btn .symbol {
-            font-size: 7rem;
-            font-weight: bold;
-            opacity: 0.7;
-        }
-
-        .answer-btn.red .symbol {
-            color: #b91c1c;
-        }
-
-        .answer-btn.blue .symbol {
-            color: #1d4ed8;
-        }
-
-        .answer-btn.yellow .symbol {
-            color: #a16207;
-        }
-
-        .answer-btn.green .symbol {
-            color: #15803d;
-        }
-
-        .answer-btn .symbol-x {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .answer-btn .symbol-x svg {
-            width: 7rem;
-            height: 7rem;
-        }
-
-        .answer-btn.selected {
-            animation: pulse 0.3s ease;
-            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.5);
-        }
-
-        @keyframes pulse {
-
-            0%,
-            100% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(0.92);
-            }
-        }
-
-        /* Timer */
-        .timer-display {
-            text-align: center;
-            margin-bottom: 1.5rem;
-        }
-
-        .timer-number {
-            font-size: 4rem;
-            font-weight: 800;
-            color: #fff;
-            line-height: 1;
-        }
-
-        .timer-number.warning {
-            color: #eab308;
-        }
-
-        .timer-number.danger {
-            color: #ef4444;
-            animation: pulse-danger 0.5s ease-in-out infinite;
-        }
-
-        @keyframes pulse-danger {
-
-            0%,
-            100% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.05);
-            }
-        }
-
-        .timer-bar {
-            height: 6px;
-            background: #27272a;
-            border-radius: 3px;
-            overflow: hidden;
-            margin-top: 1rem;
-        }
-
-        .timer-bar-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);
-            border-radius: 3px;
-            transition: width 0.1s linear;
-        }
-
-        /* Question Info */
-        .question-info {
-            text-align: center;
-            font-size: 1rem;
-            color: #6b7280;
-            margin-bottom: 1rem;
-        }
-
-        /* Result Display */
-        .result-display {
-            text-align: center;
-            padding: 2rem;
-        }
-
-        .result-emoji {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-        }
-
-        .result-text {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .result-text.correct {
-            color: #22c55e;
-        }
-
-        .result-text.incorrect {
-            color: #ef4444;
-        }
-
-        .result-text.timeout {
-            color: #eab308;
-        }
-
-        .result-score {
-            font-size: 1rem;
-            color: #6b7280;
-        }
-
-        .result-score span {
-            color: #a855f7;
-            font-weight: 600;
-        }
-
-        .result-rank {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-top: 1rem;
-            padding: 0.75rem 1.5rem;
-            background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
-            border-radius: 1rem;
-            color: #fff;
-        }
-
-        /* Leaderboard */
-        .leaderboard-title {
-            text-align: center;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 1.5rem;
-        }
-
-        .leaderboard-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1rem;
-            background: #27272a;
-            border-radius: 12px;
-            margin-bottom: 0.75rem;
-        }
-
-        .leaderboard-rank {
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.25rem;
-            font-weight: 700;
-            border-radius: 10px;
-            background: #3f3f46;
-            color: #fff;
-        }
-
-        .leaderboard-item:nth-child(1) .leaderboard-rank {
-            background: linear-gradient(135deg, #fbbf24, #f59e0b);
-        }
-
-        .leaderboard-item:nth-child(2) .leaderboard-rank {
-            background: linear-gradient(135deg, #94a3b8, #64748b);
-        }
-
-        .leaderboard-item:nth-child(3) .leaderboard-rank {
-            background: linear-gradient(135deg, #f97316, #ea580c);
-        }
-
-        .leaderboard-name {
-            flex: 1;
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: #fff;
-        }
-
-        .leaderboard-name.you {
-            color: #a855f7;
-        }
-
-        .leaderboard-score {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: #a855f7;
-        }
-
-        /* Error */
-        .error-message {
-            color: #ef4444;
-            font-size: 0.875rem;
-            text-align: center;
-            margin-top: 0.5rem;
-        }
-
-        /* Utility */
-        .hidden {
-            display: none !important;
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        .mb-2 {
-            margin-bottom: 1rem;
-        }
-
-        .mt-2 {
-            margin-top: 1rem;
-        }
-
-        /* Responsive */
-        @media (max-width: 400px) {
-            .answer-btn {
-                font-size: 1.5rem;
-            }
-
-            .timer-number {
-                font-size: 3rem;
-            }
-        }
-
-        /* Countdown Overlay */
-        .countdown-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(10, 10, 10, 0.95);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            pointer-events: all;
-        }
-
-        .countdown-number {
-            font-size: 12rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #6366f1, #a855f7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: countdownFadeIn 0.5s ease-out;
-        }
-
-        @keyframes countdownFadeIn {
-            0% {
-                opacity: 0;
-                transform: scale(0.5);
-            }
-            100% {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .question-screen-fade {
-            animation: fadeIn 0.3s ease-out;
-        }
-
-        @keyframes fadeIn {
-            0% {
-                opacity: 0;
-            }
-            100% {
-                opacity: 1;
-            }
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/kahoot.css">
+    <meta name="theme-color" content="#46178f">
+    <style>.container{max-width:480px}.btn{width:100%}.card-title{text-align:center}.form-input{font-size:1.25rem;text-align:center;letter-spacing:.08em}.form-input::placeholder{letter-spacing:normal}</style>
 </head>
 
 <body>
@@ -577,22 +23,22 @@
     <div class="container">
         <div class="header">
             <a href="/" class="home-link">← Back to Menu</a>
-            <h1>🎯 <span>Hohohoot</span></h1>
+            <h1>⚡<span>NetRush</span></h1>
         </div>
 
         <!-- Join Screen -->
         <div id="join-screen" class="card">
-            <div class="card-title">Join a Game</div>
+            <div class="card-title">Join a Quiz</div>
             <div class="form-group">
-                <label class="form-label">Game PIN</label>
-                <input type="text" id="pin-input" class="form-input" placeholder="Enter 6-digit PIN" maxlength="6"
+                <label class="form-label">Quiz Code</label>
+                <input type="text" id="pin-input" class="form-input" placeholder="Enter 6-digit code" maxlength="6"
                     inputmode="numeric" pattern="[0-9]*">
             </div>
             <div class="form-group">
                 <label class="form-label">Your Nickname</label>
-                <input type="text" id="nickname-input" class="form-input" placeholder="Enter your name" maxlength="20">
+                <input type="text" id="nickname-input" class="form-input" placeholder="Enter your nickname" maxlength="20">
             </div>
-            <button id="join-btn" class="btn btn-primary" disabled>Join Game</button>
+            <button id="join-btn" class="btn btn-primary" disabled>Join Quiz</button>
             <div id="error-message" class="error-message hidden"></div>
         </div>
 
@@ -600,11 +46,11 @@
         <div id="waiting-screen" class="card hidden">
             <div class="player-info">
                 <div class="player-nickname" id="display-nickname">Player</div>
-                <div class="player-pin">Game PIN: <span id="display-pin">------</span></div>
+                <div class="player-pin">Quiz Code: <span id="display-pin">------</span></div>
             </div>
             <div class="status-message">
                 <span class="emoji">⏳</span>
-                Waiting for host to start the game...
+                Waiting for host to start the quiz...
             </div>
         </div>
 
@@ -617,22 +63,19 @@
                     <div class="timer-bar-fill" id="timer-bar" style="width: 100%;"></div>
                 </div>
             </div>
+            <div class="player-question hidden" id="player-question"></div>
             <div class="answers-grid">
-                <button class="answer-btn red" data-answer="0"><span class="symbol">■</span></button>
-                <button class="answer-btn blue" data-answer="1"><span class="symbol">▲</span></button>
-                <button class="answer-btn yellow" data-answer="2"><span class="symbol">●</span></button>
-                <button class="answer-btn green" data-answer="3"><span class="symbol symbol-x"><svg
-                            viewBox="0 0 100 100" fill="none" stroke="#15803d" stroke-width="24" stroke-linecap="round">
-                            <line x1="20" y1="20" x2="80" y2="80" />
-                            <line x1="80" y1="20" x2="20" y2="80" />
-                        </svg></span></button>
+                <button class="answer-btn red" data-answer="0"><span class="answer-label"></span></button>
+                <button class="answer-btn blue" data-answer="1"><span class="answer-label"></span></button>
+                <button class="answer-btn yellow" data-answer="2"><span class="answer-label"></span></button>
+                <button class="answer-btn green" data-answer="3"><span class="answer-label"></span></button>
             </div>
         </div>
 
         <!-- Answer Submitted Screen -->
         <div id="submitted-screen" class="card hidden">
             <div class="status-message">
-                <span class="emoji">✅</span>
+                <span class="emoji">🔥</span>
                 Answer submitted!<br>
                 <div class="answer-count" id="player-answer-count">Waiting for others...</div>
             </div>
@@ -798,6 +241,16 @@
             questionInfo.textContent = `Question ${data.questionNumber} of ${data.totalQuestions}`;
 
             playerAnswerTimeLimit = data.answerTimeLimit || 20;
+
+            // Show question text and answer text on the player's screen
+            const playerQuestionEl = document.getElementById('player-question');
+            playerQuestionEl.textContent = data.question || '';
+            playerQuestionEl.classList.toggle('hidden', !data.question);
+            const answerTexts = data.answers || [];
+            answerBtns.forEach((btn, i) => {
+                btn.querySelector('.answer-label').textContent = answerTexts[i] || '';
+                btn.classList.toggle('shapes-only', !answerTexts[i]);
+            });
 
             // Disable buttons during countdown
             answerBtns.forEach(btn => {
